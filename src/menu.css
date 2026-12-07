@@ -1,0 +1,119 @@
+.meal-actions,
+.meal-card-heading {
+  flex-wrap: wrap;
+}
+
+.meal-section-header,
+.meal-card-heading {
+  justify-content: space-between;
+}
+
+.meal-section-header h2,
+.meal-card-heading :is(h2, h3),
+.meal-page h4 {
+  margin-block: 0;
+}
+
+.meal-card-heading :is(h2, h3) {
+  flex: 1;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.meal-grid,
+.meal-calendar,
+.meal-fields {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.meal-fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+}
+
+.meal-ingredient {
+  align-items: end;
+}
+
+.meal-card p,
+.meal-planned p,
+.meal-day-content > p {
+  margin-block: 0;
+}
+
+.meal-day,
+.meal-editor,
+.meal-planned {
+  border: 1px solid var(--border, #848b844d);
+  border-radius: 0.85rem;
+  min-width: 0;
+  padding: 0.7rem;
+}
+
+.meal-day-content,
+.meal-recipe-detail {
+  margin-top: 0.75rem;
+}
+
+.meal-day summary,
+.meal-card summary {
+  cursor: pointer;
+  padding-block: 0.15rem;
+}
+
+.meal-recipe-detail {
+  font-size: 0.92rem;
+}
+
+.meal-checkbox {
+  align-items: center;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+}
+
+.meal-checkbox input {
+  height: 1rem;
+  margin: 0;
+  width: 1rem;
+}
+
+.meal-card button[aria-pressed='true'] {
+  color: var(--accent, #188154);
+}
+
+.meal-grid > .panel:only-child {
+  grid-column: 1 / -1;
+}
+
+.meal-notice {
+  position: sticky;
+  top: 0.8rem;
+  z-index: 2;
+}
+
+.meal-editor {
+  scroll-margin-top: 4.5rem;
+}
+
+@media (max-width: 550px) {
+  .meal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-filters .meal-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quick-filters :is(select, input[type='search']) {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .meal-actions button,
+  .meal-card-heading button {
+    min-height: 44px;
+  }
+}

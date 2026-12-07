@@ -1,0 +1,11 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+*.local
+.env*
+.DS_Store
+*.zip
+upload/
+.codex/
+entregas/

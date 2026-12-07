@@ -1,0 +1,51 @@
+.grocery { display: grid; gap: 1rem; min-width: 0; color: var(--text, inherit); }
+.grocery h1,.grocery h2,.grocery h3,.grocery p { margin: 0; }
+.grocery h1 { font-size: clamp(1.7rem, 3vw, 2.35rem); letter-spacing: -.04em; }
+.grocery h2 { font-size: 1.15rem; letter-spacing: -.025em; }
+.grocery h3 { font-size: .92rem; }
+.grocery p,.grocery small,.grocery-actions span { color: var(--muted, #5d7067); }
+.grocery p { margin-top: .3rem; }
+.grocery small { display: block; margin-top: .18rem; }
+.grocery strong { font-weight: 650; }
+.grocery-header,.grocery-tabs,.grocery-actions,.grocery-selection,.grocery-row { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+.grocery-header,.grocery-row { justify-content: space-between; }
+.grocery-tabs { padding: .3rem; border-radius: .75rem; background: var(--tint); width: fit-content; }
+.grocery button,.grocery-actions a,.grocery-tabs a { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; font: inherit; font-size: .86rem; font-weight: 650; padding: .5rem .72rem; min-height: 44px; color: inherit; background: var(--surface); border: 1px solid var(--border); border-radius: .6rem; text-decoration: none; cursor: pointer; }
+.grocery button:hover,.grocery-actions a:hover,.grocery-tabs a:hover { border-color: var(--brand); }
+.grocery button:focus-visible,.grocery a:focus-visible,.grocery input:focus-visible,.grocery select:focus-visible,.grocery textarea:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.grocery .grocery-primary,.grocery-tabs a[aria-current="page"] { background: var(--brand); color: var(--surface); border-color: var(--brand); }
+.grocery-tabs a:not([aria-current]) { border-color: transparent; background: transparent; }
+.grocery-card { padding: clamp(.85rem, 3vw, 1.3rem); border-radius: .9rem; background: var(--surface); border: 1px solid var(--border); display: grid; gap: .8rem; min-width: 0; }
+.grocery-selection { align-items: end; }
+.grocery-form { display: grid; align-items: end; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .65rem; }
+.grocery-form label,.grocery-selection label,.grocery-preview { display: grid; gap: .28rem; min-width: 0; font-size: .86rem; font-weight: 650; }
+.grocery input:not([type="checkbox"]),.grocery select,.grocery textarea { background: var(--canvas); color: inherit; border: 1px solid var(--border); border-radius: .5rem; padding: .55rem; width: 100%; min-width: 0; min-height: 44px; font: inherit; }
+.grocery .grocery-check,.grocery-actions span { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; font-size: .86rem; }
+.grocery input[type="checkbox"] { width: 1.05rem; height: 1.05rem; accent-color: var(--brand); }
+.grocery-category { padding-top: .55rem; border-top: 1px solid var(--border); }
+.grocery-row { padding: .45rem 0; }
+.grocery-row + .grocery-row { border-top: 1px solid var(--border); }
+.grocery details summary { cursor: pointer; padding: .35rem 0; font-weight: 650; }
+.grocery details label { display: flex !important; }
+.grocery-status { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; padding: .55rem .8rem; border-radius: .55rem; background: var(--tint); }
+.grocery button:disabled { opacity: .55; cursor: default; }
+.grocery-progress { display: block; accent-color: var(--brand); width: 100%; height: .55rem; border: 0; }
+.grocery-progress::-webkit-progress-bar { border-radius: 999px; background: var(--border); }
+.grocery-progress::-webkit-progress-value { border-radius: 999px; background: var(--brand); }
+.grocery-link { color: var(--brand); }
+@media (max-width: 520px) {
+  .grocery-tabs { width: 100%; }
+  .grocery-tabs a { flex: 1 1 auto; }
+}
+@media print {
+  body:has(.grocery-print) .shell { display: block; }
+  body:has(.grocery-print) .shell > :not(main),
+  body:has(.grocery-print) main > :not(.grocery),
+  body:has(.grocery-print) .grocery > :not(.grocery-print),
+  body:has(.grocery-print) .grocery-no-print { display: none !important; }
+  body:has(.grocery-print) main { margin: 0; padding: 0; }
+  .grocery-print { display: block; max-width: none; color: #000; background: #fff; border: 0; }
+  .grocery-print .grocery-row { break-inside: avoid; }
+  .grocery-print h3 { break-after: avoid; }
+  .grocery-print p,.grocery-print small { color: #333; }
+}
